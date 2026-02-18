@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+  <button class="secondary-btn" onclick="goBack()">← Back to Dashboard</button>
+
+  <h1 class="dashboard-title">Personal Dashboard</h1>
+
+  <div class="dashboard-row">
+
+    <div class="card">
+      <h2>Add Expense</h2>
+      <input type="text" id="category" placeholder="Category">
+      <input type="number" id="amount" placeholder="Amount (₹)">
+      <input type="date" id="expenseDate">
+      <button id="addExpenseBtn" class="primary-btn">Add Expense</button>
+    </div>
+
+    <div class="card">
+      <h2>Monthly Target</h2>
+      <input type="number" id="monthlyTarget" placeholder="Set Target (₹)">
+      <button id="setTargetBtn" class="primary-btn">Set Target</button>
+
+      <div class="summary-box">
+        <p>Total: ₹<span id="totalSpent">0</span></p>
+        <p>Remaining: ₹<span id="remaining">0</span></p>
+        <p id="budgetStatus"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dashboard-row">
+
+    <div class="card">
+      <h2>Spending by Category</h2>
+      <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Expense List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="card full-width">
+    <h2>Smart Insights</h2>
+    <p id="insightText">No data yet.</p>
+  </div>
+
+</div>
+
+<script src="js/personal.js"></script>
+</body>
+</html>

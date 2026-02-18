@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professional Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <button class="secondary-btn" id="backBtn">
+        ← Back to Dashboard
+    </button>
+
+    <h1>Professional Dashboard</h1>
+
+    <div class="grid">
+
+        <!-- Add Business Expense -->
+        <div class="card">
+            <h2>Add Business Expense</h2>
+
+            <input type="text" id="proTitle" placeholder="Expense Title">
+            <input type="number" id="proAmount" placeholder="Amount (₹)">
+
+            <select id="proCategory">
+                <option value="">Select Category</option>
+                <option>Inventory</option>
+                <option>Marketing</option>
+                <option>Transport</option>
+                <option>Office Supplies</option>
+            </select>
+
+            <label style="margin:10px 0;">
+                <input type="checkbox" id="isDeductible">
+                Tax Deductible
+            </label>
+
+            <button class="primary-btn" id="addExpenseBtn">
+                Add Expense
+            </button>
+
+            <div id="expenseList"></div>
+        </div>
+
+        <!-- Reminders -->
+        <div class="card">
+            <h2>Reminders</h2>
+
+            <input type="text" id="reminderTitle" placeholder="Reminder Title">
+            <input type="date" id="reminderDate">
+
+            <button class="primary-btn" id="addReminderBtn">
+                Add Reminder
+            </button>
+
+            <div id="reminderList"></div>
+        </div>
+
+        <!-- Notes -->
+        <div class="card">
+            <h2>Notes</h2>
+
+            <textarea id="noteContent" placeholder="Write note..."></textarea>
+
+            <button class="primary-btn" id="addNoteBtn">
+                Add Note
+            </button>
+
+            <div id="noteList"></div>
+        </div>
+
+        <!-- Spending Overview -->
+        <div class="card">
+            <h2>Professional Spending Overview</h2>
+
+            <input type="number" id="taxRate" placeholder="Tax Rate (%)">
+
+            <button class="secondary-btn" id="calcTaxBtn">
+                Calculate Tax
+            </button>
+
+            <div id="taxInsight" class="small"></div>
+
+            <div class="chart-wrapper">
+                <canvas id="proChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/professional.js"></script>
+</body>
+</html>

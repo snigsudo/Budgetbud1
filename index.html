@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>WELCOME TO</h1>
+    <h1>BUDGETBUD</h1>
+    <p>Login to continue</p>
+
+    <input id="email" type="email" placeholder="Enter your email">
+    <input id="password" type="password" placeholder="Enter your password">
+
+    <button onclick="login()">Login</button>
+
+    <a href="register.html">Don’t have an account? Register</a>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+function login() {
+  const emailInput = document.getElementById("email").value.trim().toLowerCase();
+  const passwordInput = document.getElementById("password").value.trim();
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  console.log("Trying to login with:", emailInput, passwordInput);
+  console.log("Stored users:", users);
+
+  const user = users.find(user =>
+    user.email === emailInput &&
+    user.password === passwordInput
+  );
+
+  if (!user) {
+    alert("Invalid email or password");
+    return;
+  }
+
+  localStorage.setItem("currentUser", JSON.stringify(user));
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
